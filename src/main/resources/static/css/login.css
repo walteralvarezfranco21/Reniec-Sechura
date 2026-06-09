@@ -1,0 +1,145 @@
+        :root {
+            --reniec-blue-dark: #0b1f3b;
+            --reniec-blue: #0f2c59;
+            --reniec-blue-light: #1d4ed8;
+            --reniec-accent: #e11d48;
+            --bg-gradient: linear-gradient(180deg, #eef2f7 0%, #dfe6e9 100%);
+        }
+        
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a202c;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-reniec {
+            background-color: var(--reniec-blue-dark);
+            border-bottom: 5px solid var(--reniec-accent);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem !important;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(15, 44, 89, 0.2);
+            overflow: hidden;
+            max-width: 550px;
+            width: 100%;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--reniec-blue) 0%, #1e40af 100%);
+            color: #ffffff;
+            padding: 35px 24px;
+            text-align: center;
+        }
+
+        .form-control-formal {
+            border: 3px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-size: 1.4rem !important;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control-formal:focus {
+            border-color: var(--reniec-blue-light);
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.25);
+            outline: none;
+        }
+
+        .input-group-text-formal {
+            background-color: #f1f5f9;
+            border: 3px solid #cbd5e1;
+            border-right: none;
+            color: #475569;
+            border-radius: 10px 0 0 10px;
+            padding-left: 20px;
+            padding-right: 20px;
+            font-size: 1.3rem;
+        }
+
+        .form-control-formal-with-icon {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .btn-reniec {
+            font-weight: 700;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.25rem !important;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-reniec-primary {
+            background: linear-gradient(135deg, var(--reniec-blue) 0%, var(--reniec-blue-light) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(15, 44, 89, 0.35);
+        }
+
+        .btn-reniec-primary:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(15, 44, 89, 0.5);
+        }
+
+        .camera-box {
+            width: 100%;
+            max-width: 440px;
+            height: 330px;
+            background-color: #000000;
+            border-radius: 12px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid var(--reniec-blue);
+        }
+
+        #webcam {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .camera-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--reniec-accent);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .instruction-highlight {
+            font-size: 1.15rem;
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            border-radius: 4px;
+            color: #78350f;
+        }

@@ -1,0 +1,38 @@
+:root {
+    --reniec-blue-dark: #0b1f3b;
+    --reniec-blue: #0f2c59;
+    --reniec-blue-light: #1d4ed8;
+    --reniec-accent: #e11d48;
+    --bg-gradient: linear-gradient(180deg, #eef2f7 0%, #dfe6e9 100%);
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2d3748;
+}
+
+/* BARRA SUPERIOR */
+.navbar-reniec { background-color: var(--reniec-blue-dark); border-bottom: 5px solid var(--reniec-accent); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.navbar-brand { font-size: 1.5rem !important; }
+
+/* Componentes */
+.welcome-card { background: linear-gradient(135deg, var(--reniec-blue) 0%, #1e40af 100%); color: #ffffff; border: none; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(15, 44, 89, 0.2); }
+.table-container { background: #ffffff; border-radius: 12px; border: none; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+.card-header-formal { background-color: #f8fafc; border-bottom: 2px solid #e2e8f0; }
+.table thead { background-color: var(--reniec-blue); color: #ffffff; }
+
+.btn-reniec-primary { background: linear-gradient(135deg, var(--reniec-blue) 0%, var(--reniec-blue-light) 100%); color: #ffffff; font-weight: 600; padding: 14px 28px; border-radius: 50px; transition: all 0.3s ease; border: none; box-shadow: 0 4px 14px rgba(15, 44, 89, 0.4); }
+@media (min-width: 768px) { .btn-reniec-primary { padding: 18px 36px; } }
+.btn-reniec-primary:hover { color: #ffffff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15, 44, 89, 0.6); }
+
+/* Tarjetas de Selección */
+.option-card { cursor: pointer; transition: all 0.2s ease-in-out; border-radius: 12px; border: 2px solid #e2e8f0; background-color: #ffffff; padding: 20px; }
+.option-card:hover { border-color: var(--reniec-blue-light); background-color: #f0f7ff; transform: translateY(-3px); }
+.option-card.selected { border-color: var(--reniec-blue); background-color: #ecf4ff; box-shadow: 0 0 0 2px var(--reniec-blue); }
+.option-card .icon-wrapper { color: var(--reniec-blue-light); font-size: 2rem; margin-bottom: 10px; }
+
+.step-badge { font-size: 0.8rem; padding: 8px 14px; font-weight: 600; border-radius: 30px; white-space: nowrap; }
+.step-badge.active { background-color: var(--reniec-blue) !important; color: white !important; box-shadow: 0 4px 10px rgba(15, 44, 89, 0.2); }
+.info-sede-box { background-color: #f8fafc; border-left: 4px solid var(--reniec-blue-light); border-radius: 8px; }

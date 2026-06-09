@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRUEBA DE CAMBIO</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-reniec navbar-dark py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+                <i class="bi bi-shield-check text-white fs-3"></i>
+                RENIEC <span class="fw-light text-white-50">| Sede Digital Sechura</span>
+            </a>
+            
+            <!-- Contenedor dinámico para el usuario -->
+            <div class="navbar-text text-white d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle fs-4"></i>
+                <span id="nombreUsuarioDisplay" class="fw-bold fs-6">Cargando...</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="card login-card">
+            <div class="login-header">
+                <i class="bi bi-person-vcard-fill style mb-2" style="font-size: 3.5rem;"></i>
+                <h2 class="fw-bold mb-1">Ingreso al Sistema</h2>
+                <p class="mb-0 text-white-50 fs-5">Identificación oficial paso a paso</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form id="formDniLogin" onsubmit="procesarValidacionDni(event)">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark fs-4 mb-3">
+                            <i class="bi bi-arrow-right-circle-fill text-primary me-2"></i>Escriba su número de DNI:
+                        </label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text input-group-text-formal">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+                            <input type="text" id="txtDni" class="form-control form-control-formal form-control-formal-with-icon" 
+                                   placeholder="Ej: 12345678" maxlength="8" pattern="\d{8}" required autofocus>
+                        </div>
+                        <div class="form-text text-secondary fs-5 mt-2">Debe colocar los 8 números impresos en su documento.</div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-reniec btn-reniec-primary btn-lg py-3 shadow">
+                            Validar DNI e Iniciar <i class="bi bi-arrow-right-short fs-4 ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSaludo" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg p-3" style="border-radius: 16px;">
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3"><i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i></div>
+                    <h3 class="fw-bold text-dark mb-3" id="lblNombreCiudadano">Buscando ciudadano...</h3>
+                    <p class="text-dark fs-4 mb-3">Para continuar, el sistema necesita verificar su identidad tomándole una foto de su rostro.</p>
+                    <div class="instruction-highlight text-start mb-4">
+                        <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+                        Al presionar el botón azul <strong>Continuar</strong>, el sistema le pedirá permiso para encender su cámara.
+                    </div>
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <button type="button" class="btn btn-reniec btn-light border fs-5 px-4" data-bs-dismiss="modal">Corregir DNI</button>
+                        <button type="button" class="btn btn-reniec btn-reniec-primary fs-5 px-4" onclick="abrirCamaraFacial()">Continuar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCamara" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg p-3" style="border-radius: 16px;">
+                <div class="modal-body text-center py-4">
+                    <div class="mb-2"><i class="bi bi-camera-video-fill text-danger" style="font-size: 3rem;"></i></div>
+                    <h3 class="fw-bold text-dark mb-2">Validación Facial</h3>
+                    <p class="text-dark fs-4 mb-4">Coloque su rostro al centro y presione <strong>Capturar rostro</strong>.</p>
+                    <div class="camera-box mb-4 shadow-inner">
+                        <span class="camera-badge"><i class="bi bi-record-fill me-1 text-white animate-pulse"></i> CÁMARA EN VIVO</span>
+                        <video id="webcam" autoplay playsinline></video>
+                    </div>
+                    <div class="d-flex justify-content-center gap-4">
+                        <button type="button" class="btn btn-reniec btn-light border fs-5 px-4" onclick="apagarCamaraYSalir()">Cancelar</button>
+                        <button type="button" class="btn btn-reniec btn-reniec-primary fs-5 px-5 shadow" onclick="finalizarAutenticacion()">
+                            <i class="bi bi-camera-fill me-2"></i>Capturar rostro
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/login.js}"></script>
+</body>
+</html>

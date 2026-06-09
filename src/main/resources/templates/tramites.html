@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RENIEC - Plataforma de Trámites Ciudadanos</title>
+
+   
+
+    <!-- Bootstrap 5 y Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/tramites.css}">
+
+
+</head>
+
+<body>
+
+
+    <!-- BARRA SUPERIOR -->
+
+    <nav class="navbar navbar-reniec navbar-dark py-3">
+
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+
+                <i class="bi bi-shield-check text-white fs-3"></i>
+
+                RENIEC <span class="fw-light text-white-50">| Sede Digital Sechura</span>
+
+            </a>
+
+            <span class="navbar-text text-white fw-bold d-none d-sm-inline fs-5">
+
+                Trámites y Citas para el Ciudadano
+
+            </span>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- CUERPO PRINCIPAL -->
+
+    <div class="container my-4 my-md-5">
+
+       
+
+        <!-- Encabezado Bienvenida -->
+
+        <div class="row mb-4">
+
+            <div class="col-12">
+
+                <div class="card welcome-card p-3 p-md-4 shadow-lg">
+
+                    <h1 class="fw-bold mb-2 fs-3 fs-md-1">Plataforma Virtual de Trámites</h1>
+
+                    <p class="opacity-90 mb-0 fs-6 fs-md-5">Bienvenido al portal institucional. Gestione sus solicitudes de identidad y reserve citas de manera formal y segura.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Tabla de Estado de Trámites -->
+
+        <div class="row mb-4 mb-md-5">
+
+            <div class="col-12">
+
+                <div class="table-container">
+
+                    <div class="p-3 card-header-formal d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-collection me-2 text-primary"></i>Estado actual de sus trámites</h5>
+
+                        <span class="badge bg-light text-dark border fw-medium align-self-start align-self-sm-center">Actualizado en tiempo real</span>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0" style="min-width: 600px;">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th class="ps-4 py-3">Código de Ticket</th>
+
+                                    <th>Tipo de Operación</th>
+
+                                    <th>Fecha de Solicitud</th>
+
+                                    <th class="pe-4 text-center">Estado de Atención</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaTramitesCuerpo" class="fs-6">
+
+    <tr th:each="tramite : ${tramites}" class="bg-white">
+
+        <td class="ps-4 fw-bold text-primary" th:text="${tramite.codigoTramite}">#REF-0000</td>
+
+       
+
+        <td class="fw-semibold" th:text="${tramite.tipoTramite != null ? tramite.tipoTramite.nombre : 'Renovación de DNI'}">Tipo de Trámite</td>
+
+       
+
+        <td class="text-secondary" th:text="${tramite.fechaSolicitud != null ? #temporals.format(tramite.fechaSolicitud, 'dd / MM / yyyy') : '05 / 06 / 2026'}">01 / 01 / 2026</td>
+
+       
+
+        <td class="pe-4 text-center">
+
+            <span th:if="${tramite.estado == T(reniec.sechura.domain.EstadoTramite).PENDIENTE}" class="badge bg-warning text-dark px-3 py-2 fw-bold rounded-2 shadow-sm">
+
+                <i class="bi bi-hourglass-split me-1"></i> EN EVALUACIÓN
+
+            </span>
+
+            <span th:if="${tramite.estado == T(reniec.sechura.domain.EstadoTramite).APROBADO}" class="badge bg-success text-white px-3 py-2 fw-bold rounded-2 shadow-sm">
+
+                <i class="bi bi-check-circle me-1"></i> APROBADO
+
+            </span>
+
+            <span th:if="${tramite.estado == T(reniec.sechura.domain.EstadoTramite).RECHAZADO}" class="badge bg-danger text-white px-3 py-2 fw-bold rounded-2 shadow-sm">
+
+                <i class="bi bi-x-circle me-1"></i> RECHAZADO
+
+            </span>
+
+        </td>
+
+    </tr>
+
+   
+
+    <tr th:if="${#lists.isEmpty(tramites)}" class="bg-white">
+
+        <td colspan="4" class="text-center text-muted py-4 fs-5">
+
+            <i class="bi bi-folder-x me-2 text-secondary"></i> Usted no cuenta con trámites registrados en este momento.
+
+        </td>
+
+    </tr>
+
+</tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Botón de Acción Principal -->
+
+        <div class="row text-center justify-content-center">
+
+            <div class="col-xl-6 col-md-8 col-12">
+
+                <button type="button" class="btn btn-reniec-primary w-100 fs-5" id="btnAbrirModalPasos">
+
+                    <i class="bi bi-patch-plus-fill me-2"></i> INICIAR NUEVO TRÁMITE CIUDADANO
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MODAL FORMAL DE PASOS -->
+
+    <div class="modal fade" id="modalTramiteAccesible" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content border-0 shadow-lg p-2 p-md-3" style="border-radius: 16px;">
+
+               
+
+                <div class="modal-header border-0 pb-0">
+
+                    <h4 class="fw-bold text-dark mb-0 fs-5 fs-md-4" id="tituloPaso">Paso 1: Selección de Trámite</h4>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                </div>
+
+
+
+                <div class="modal-body py-3 py-md-4">
+
+                   
+
+                    <!-- Indicadores de progreso móviles deslizables -->
+
+                    <div class="d-flex justify-content-start justify-content-sm-center gap-1 gap-sm-2 mb-4 overflow-x-auto pb-2">
+
+                        <span class="step-badge bg-light text-secondary" id="dot1">1. Operación</span>
+
+                        <span class="step-badge bg-light text-secondary" id="dot2">2. Dependencia</span>
+
+                        <span class="step-badge bg-light text-secondary" id="dot3">3. Agenda</span>
+
+                    </div>
+
+
+
+                    <form id="formAsistenteTramite" novalidate>
+
+                       
+
+                        <!-- PASO 1 -->
+
+                        <div class="step-section" id="paso1">
+
+                            <p class="text-muted mb-3 fs-6">Seleccione la operación legal que desea tramitar:</p>
+
+                            <div class="row g-2 g-md-3">
+
+                                <div class="col-sm-6 col-12">
+
+                                    <div class="card h-100 option-card text-center" onclick="seleccionarTramite(1, 'Renovación de Documento Nacional de Identidad (DNI)', this)">
+
+                                        <div class="icon-wrapper"><i class="bi bi-person-vcard-fill"></i></div>
+
+                                        <h6 class="fw-bold text-dark mb-0 fs-6">Renovación de Documento Nacional de Identidad (DNI)</h6>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-6 col-12">
+
+                                    <div class="card h-100 option-card text-center" onclick="seleccionarTramite(2, 'Emisión de Duplicado por Pérdida o Deterioro', this)">
+
+                                        <div class="icon-wrapper"><i class="bi bi-clipboard-check-fill"></i></div>
+
+                                        <h6 class="fw-bold text-dark mb-0 fs-6">Emisión de Duplicado por Pérdida o Deterioro</h6>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-6 col-12">
+
+                                    <div class="card h-100 option-card text-center" onclick="seleccionarTramite(3, 'Rectificación y Actualización de Estado Civil o Datos', this)">
+
+                                        <div class="icon-wrapper"><i class="bi bi-pencil-square"></i></div>
+
+                                        <h6 class="fw-bold text-dark mb-0 fs-6">Rectificación de Estado Civil o Datos</h6>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-6 col-12">
+
+                                    <div class="card h-100 option-card text-center" onclick="seleccionarTramite(4, 'Inscripción y Registro Extemporáneo de Nacimiento', this)">
+
+                                        <div class="icon-wrapper"><i class="bi bi-file-earmark-person-fill"></i></div>
+
+                                        <h6 class="fw-bold text-dark mb-0 fs-6">Inscripción Extemporánea de Nacimiento</h6>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="invalid-feedback d-none text-center mt-3" id="errorPaso1">
+
+                                Por favor, seleccione un tipo de trámite para continuar.
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PASO 2 -->
+
+                        <div class="step-section d-none" id="paso2">
+
+                            <p class="text-muted mb-3 fw-medium fs-6">Oficina institucional asignada:</p>
+
+                            <select class="form-select form-select-lg py-2 py-md-3 fs-6 mb-3 fw-bold text-dark border-primary" id="selectOficina" required>
+
+                                <option value="" disabled>Seleccione una oficina...</option>
+
+                                <option value="1" selected>Punto de atención permanente (PAP) Sechura - Piura</option>
+
+                            </select>
+
+
+
+                            <div class="info-sede-box p-3 p-md-4 shadow-sm mb-2">
+
+                                <h5 class="fw-bold text-dark mb-2 fs-6">
+
+                                    <i class="bi bi-info-circle-fill text-primary me-2"></i>Información Oficial de la Sede
+
+                                </h5>
+
+                                <div class="fs-6 text-dark">
+
+                                    <p class="mb-2" style="font-size: 0.95rem;">
+
+                                        <i class="bi bi-geo-alt-fill text-danger me-2"></i><strong>Dirección:</strong>
+
+                                        Calle Dos de Mayo N° 618 - Plaza de Armas (Municipalidad de Sechura - Piura)
+
+                                    </p>
+
+                                    <p class="mb-3 text-muted" style="font-size: 0.85rem; line-height: 1.4;">
+
+                                        <strong>Trámites:</strong> Toma de foto / Trámite DNI menor y mayor / Entrega de DNI.
+
+                                    </p>
+
+                                    <div class="p-2 rounded bg-warning bg-opacity-10 border border-warning border-opacity-20 d-flex align-items-center gap-2">
+
+                                        <i class="bi bi-clock-fill text-warning-emphasis fs-5"></i>
+
+                                        <div>
+
+                                            <span class="fw-bold text-warning-emphasis d-block" style="font-size: 0.85rem;">Horario Obligatorio:</span>
+
+                                            <span class="fw-semibold text-dark" style="font-size: 0.9rem;">Lunes a viernes de 8:45 a. m. a 4:45 p. m.</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PASO 3 -->
+
+                        <div class="step-section d-none" id="paso3">
+
+                            <p class="text-muted mb-3">Establezca la fecha y hora para su cita:</p>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6 col-12">
+
+                                    <label for="fechaCita" class="form-label fw-semibold text-secondary">Fecha Programada:</label>
+
+                                    <input type="date" class="form-control form-control-lg py-2 fs-6" id="fechaCita" required>
+
+                                    <div class="invalid-feedback">Debe seleccionar una fecha válida.</div>
+
+                                </div>
+
+                                <div class="col-md-6 col-12">
+
+                                    <label for="selectHora" class="form-label fw-semibold text-secondary">Bloque Horario:</label>
+
+                                    <select class="form-select form-select-lg py-2 fs-6" id="selectHora" required>
+
+                                        <option value="" disabled selected>Seleccione horario...</option>
+
+                                        <option value="09:00 AM">Turno Mañana: 09:00 AM</option>
+
+                                        <option value="11:00 AM">Turno Mañana: 11:00 AM</option>
+
+                                        <option value="02:00 PM">Turno Tarde: 02:00 PM</option>
+
+                                    </select>
+
+                                    <div class="invalid-feedback">Debe seleccionar un bloque horario.</div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Campos ocultos de control -->
+
+                        <input type="hidden" id="idTipoTramiteGuardado">
+
+                        <input type="hidden" id="nombreTipoTramiteGuardado">
+
+
+
+                        <!-- Botonera inferior -->
+
+                        <div class="d-flex justify-content-between mt-4 pt-3 border-top border-light">
+
+                            <button type="button" class="btn btn-outline-secondary px-3 px-md-4" id="btnAtras" onclick="cambiarPaso(-1)">
+
+                                <i class="bi bi-arrow-left me-1"></i>Atrás
+
+                            </button>
+
+                            <div class="ms-auto">
+
+                                <button type="button" class="btn btn-primary px-3 px-md-4 d-none" id="btnSiguiente" onclick="validarYAvance(1)">
+
+                                    Siguiente <i class="bi bi-arrow-right ms-1"></i>
+
+                                </button>
+
+                                <button type="submit" class="btn btn-success px-3 px-md-4 d-none" id="btnFinalizar">
+
+                                    <i class="bi bi-check-circle me-1"></i>Confirmar
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MODAL DE ÉXITO -->
+
+    <div class="modal fade" id="modalExitoCita" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content border-0 shadow-lg p-2 p-md-3" style="border-radius: 16px;">
+
+                <div class="modal-body text-center py-4">
+
+                    <div class="mb-2">
+
+                        <i class="bi bi-calendar-check-fill text-success" style="font-size: 3.5rem;"></i>
+
+                    </div>
+
+                   
+
+                    <h2 class="fw-bold text-success mb-2 fs-4">¡Cita Registrada!</h2>
+
+                    <p class="text-dark fs-6 mb-3">Su trámite ha sido agendado con éxito.</p>
+
+                   
+
+                    <div class="text-start p-3 border bg-light rounded-3 mb-3 fs-6" style="border-color: #cbd5e1 !important; color: #1e293b; font-size: 0.9rem !important;">
+
+                        <div class="mb-2"><strong><i class="bi bi-ticket-perforated-fill text-primary me-2"></i>Ticket:</strong> <span id="lblExitoTicket" class="fw-bold text-primary"></span></div>
+
+                        <div class="mb-2"><strong><i class="bi bi-file-earmark-text-fill text-primary me-2"></i>Trámite:</strong> <span id="lblExitoTramite" class="fw-semibold"></span></div>
+
+                        <div class="mb-2"><strong><i class="bi bi-calendar-event-fill text-primary me-2"></i>Horario:</strong> <span id="lblExitoFechaHora"></span></div>
+
+                        <hr class="my-2 opacity-50">
+
+                        <div class="mb-2" style="font-size: 0.85rem;">
+
+                            <strong><i class="bi bi-geo-alt-fill text-danger me-2"></i>Lugar:</strong> Calle Dos de Mayo N° 618 (Sechura)
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="text-center bg-success bg-opacity-10 text-success border border-success p-2 rounded mb-4 fw-bold" style="font-size: 0.85rem;">
+
+                        <i class="bi bi-camera-fill me-2"></i> Recuerde tomarle una foto a la ventana.
+
+                    </div>
+
+
+
+                    <div class="d-grid">
+
+                        <button type="button" class="btn btn-primary btn-lg py-2 fw-bold fs-6" style="border-radius: 50px; background-color: #0f2c59; border: none;" data-bs-dismiss="modal">
+
+                            Entendido, cerrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Bootstrap Bundle JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/tramites.js}"></script>
+   
+</body>
+
+</html> 
+
